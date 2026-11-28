@@ -3277,11 +3277,11 @@ a, button, .catalog-card, .btn-primary {
 /* Hero poster: the first frame shows while the frame sequence script loads.
    Same placement as getFrameRect() in src/main.js before any scrolling. */
 #bg-canvas {
-  background: var(--bg-dark) url('/hero-frames/ezgif-frame-001.webp') center / cover no-repeat;
+  background: var(--bg-dark) url('/hero-gate-frames/ezgif-frame-001.webp') center / cover no-repeat;
 }
 @media (max-width: 900px) and (orientation: portrait) {
   #bg-canvas {
-    background-image: url('/hero-frames-mobile/frame-001.webp');
+    background-image: url('/hero-gate-frames-mobile/frame-001.webp');
     background-size: 160% auto; /* PORTRAIT_START_WIDTH */
     /* Center the image at 45% of the viewport, matching getFrameRect(). */
     background-position: center calc(45vh - 45vw);

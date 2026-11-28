@@ -8,15 +8,15 @@ import { SITE_URL, pageMeta } from './seo.js';
 const canvas = document.getElementById('bg-canvas');
 const context = canvas.getContext('2d');
 
-// Storefront Interior Sequence: 300 full 2560x1440 frames on desktop; portrait phones get
+// Security Gate Sequence: 300 full 1920x1080 frames on desktop; portrait phones get
 // 150 lighter full-width frames (every 2nd frame, scaled to 1920x1080)
 const useMobileFrames = window.matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
 const frameCount = useMobileFrames ? 150 : 300;
 const currentFrame = index => {
   const frameNumber = (index + 1).toString().padStart(3, '0');
   return useMobileFrames
-    ? `/hero-frames-mobile/frame-${frameNumber}.webp`
-    : `/hero-frames/ezgif-frame-${frameNumber}.webp`;
+    ? `/hero-gate-frames-mobile/frame-${frameNumber}.webp`
+    : `/hero-gate-frames/ezgif-frame-${frameNumber}.webp`;
 };
 
 const images = [];
@@ -557,7 +557,7 @@ function renderCatalog(category) {
     img.loading = 'lazy';
     applyImageProps(img, prod.image);
     img.onerror = () => {
-      img.src = '/logo-96.webp';
+      img.src = '/grabbo-logo-96.webp';
       img.width = 96;
       img.height = 96;
       img.style.objectFit = 'contain';
@@ -1368,7 +1368,7 @@ function createWeatherProductCard(prod) {
   img.alt = prod.name;
   applyImageProps(img, thumbSrc);
   img.onerror = () => {
-    img.src = '/logo-96.webp';
+    img.src = '/grabbo-logo-96.webp';
     img.width = 96;
     img.height = 96;
   };
