@@ -1761,20 +1761,89 @@ footer.site-footer {
   flex-shrink: 0;
 }
 
+/* Store Toggle Bar (Grabbo Products | Café FOMO Products) */
+.catalog-brand-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 24px;
+  background: rgba(22, 20, 18, 0.9);
+  border: 1px solid rgba(253, 224, 37, 0.25);
+  border-radius: 50px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-toggle-btn {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.8);
+  background: transparent;
+  border: none;
+  border-radius: 40px;
+  min-height: 44px;
+  padding: 10px 24px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.brand-toggle-btn:hover {
+  color: #ffffff;
+  background: rgba(253, 224, 37, 0.12);
+}
+
+.brand-toggle-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.brand-toggle-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #121110 !important;
+  font-weight: 800;
+  box-shadow: 0 4px 18px rgba(253, 224, 37, 0.38);
+}
+
+.cafe-fomo-catalog-panel[hidden],
+#grabbo-catalog-panel[hidden] {
+  display: none !important;
+}
+
+.cafe-fomo-catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.cafe-fomo-catalog-actions .cafe-fomo-btn {
+  padding: 10px 22px;
+}
+
 /* Category Tabs */
 .category-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 35px;
-  overflow-x: auto;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+.category-tabs::-webkit-scrollbar {
+  display: none;
 }
 .tab-btn {
   font-family: var(--font-display);
   background: rgba(30, 28, 25, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: rgba(255, 255, 255, 0.9);
+  min-height: 44px;
   padding: 10px 22px;
   border-radius: 30px;
   font-size: 0.94rem;
@@ -1782,6 +1851,8 @@ footer.site-footer {
   letter-spacing: 0.02em;
   cursor: pointer;
   white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: all 0.3s ease;
@@ -1855,6 +1926,9 @@ footer.site-footer {
   z-index: 2;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
   transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.cafe-fomo-catalog-panel .cafe-menu-order-strip {
+  margin-top: 36px;
 }
 .catalog-card:hover .product-image {
   transform: scale(1.1);
@@ -3321,7 +3395,7 @@ a, button, .catalog-card, .btn-primary {
 @media (max-width: 900px) {
   .noise-overlay { display: none; }
   .product-card, .weather-banner, .author-section, .testimonial-card, footer.site-footer,
-  .tab-btn, .catalog-card, .suggestion-badge, .marquee-container, .about-card {
+  .tab-btn, .catalog-brand-toggle, .catalog-card, .suggestion-badge, .marquee-container, .about-card {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -4291,6 +4365,105 @@ a, button, .catalog-card, .btn-primary {
   .order-strip-text {
     flex-direction: column;
     text-align: center;
+  }
+  .catalog-brand-toggle {
+    display: flex;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .brand-toggle-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 10px 10px;
+    font-size: 0.86rem;
+    text-align: center;
+  }
+  .catalog-container {
+    padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  }
+  .catalog-header {
+    margin-bottom: 18px;
+  }
+  .catalog-header .section-title {
+    font-size: clamp(1.75rem, 7vw, 2.15rem);
+  }
+  #back-to-home {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .category-tabs {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .tab-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+  .catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .catalog-card {
+    border-radius: 18px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .catalog-card-img {
+    height: 195px;
+    padding: 14px;
+  }
+  .catalog-card-details {
+    padding: 18px;
+  }
+  .catalog-card-details h3 {
+    font-size: 1.12rem;
+  }
+  .catalog-card-details p {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+  .catalog-card-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+  }
+  .catalog-price {
+    font-size: 1.15rem;
+  }
+  .catalog-stock-tag {
+    font-size: 0.76rem;
+    padding: 4px 9px;
+  }
+  .cafe-fomo-catalog-panel .cafe-menu-order-strip {
+    margin-top: 24px;
+    padding: 18px 16px;
+  }
+  .cafe-fomo-catalog-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  .cafe-fomo-catalog-actions .cafe-fomo-btn {
+    width: 100%;
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (hover: none) {
+  .catalog-card:hover {
+    transform: none;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  .catalog-card:hover .product-image {
+    transform: none;
+  }
+  .tab-btn:hover {
+    transform: none;
   }
 }
 

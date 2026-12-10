@@ -1,7 +1,7 @@
 // Grabbo Web - Premium Campus Essentials @ SNU Shopping Arcade
 import './style.css';
 import anime from 'animejs';
-import { products, events, testimonials, newsSources, weatherSuggestions, CATEGORY_LABELS, getImageDimensions } from './content.js';
+import { products, cafeFomoMenu, events, testimonials, newsSources, weatherSuggestions, CATEGORY_LABELS, getImageDimensions } from './content.js';
 import { SITE_URL, pageMeta } from './seo.js';
 
 // --- Scroll Sequence Animation ---
@@ -431,7 +431,19 @@ const backToHomeBtn = document.getElementById('back-to-home');
 
 const catalogGrid = document.getElementById('catalog-grid');
 
-const tabBtns = document.querySelectorAll('.tab-btn');
+const tabBtns = document.querySelectorAll('#grabbo-catalog-panel .tab-btn');
+
+const brandToggleBtns = document.querySelectorAll('.brand-toggle-btn');
+
+const grabboCatalogPanel = document.getElementById('grabbo-catalog-panel');
+
+const cafeFomoCatalogPanel = document.getElementById('cafe-fomo-catalog-panel');
+
+const cafeFomoCatalogTabs = document.getElementById('cafe-fomo-catalog-tabs');
+
+const cafeFomoCatalogGrid = document.getElementById('cafe-fomo-catalog-grid');
+
+const cafeFomoCatalogHeading = document.getElementById('cafe-fomo-catalog-heading');
 
 
 
@@ -524,6 +536,76 @@ function hideCatalog(e, updateHistory = true) {
 
 
 
+function createCatalogCard(item, { badgeText, stockLabel, fallbackSrc, category }) {
+  const card = document.createElement('div');
+  card.className = 'catalog-card';
+  card.style.opacity = '1';
+  if (category) card.dataset.category = category;
+
+  const imgContainer = document.createElement('div');
+  const isAiPhoto = String(item.image || '').startsWith('/images/cafe-fomo/products/');
+  imgContainer.className = `catalog-card-img${isAiPhoto ? ' is-photo' : ''}`;
+
+  const img = document.createElement('img');
+  img.src = item.image || fallbackSrc;
+  img.alt = item.name;
+  img.className = 'product-image';
+  img.loading = 'lazy';
+  applyImageProps(img, item.image || fallbackSrc);
+  if (isAiPhoto) {
+    img.width = 600;
+    img.height = 600;
+  }
+  img.onerror = () => {
+    img.src = fallbackSrc;
+    img.width = 96;
+    img.height = 96;
+    img.style.objectFit = 'contain';
+    img.style.padding = '25px';
+    imgContainer.classList.remove('is-photo');
+  };
+
+  imgContainer.appendChild(img);
+
+  if (badgeText) {
+    const badge = document.createElement('div');
+    badge.className = 'suggestion-badge';
+    badge.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>`;
+    badge.append(` ${badgeText}`);
+    imgContainer.appendChild(badge);
+  }
+
+  const detailsContainer = document.createElement('div');
+  detailsContainer.className = 'catalog-card-details';
+
+  const title = document.createElement('h3');
+  title.textContent = item.name;
+
+  const desc = document.createElement('p');
+  desc.textContent = item.desc || '';
+
+  const meta = document.createElement('div');
+  meta.className = 'catalog-card-meta';
+  meta.innerHTML = `
+    <span class="catalog-price"></span>
+    <span class="catalog-stock-tag">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <span class="catalog-stock-label"></span>
+    </span>
+  `;
+  meta.querySelector('.catalog-price').textContent = item.price || 'In Store';
+  meta.querySelector('.catalog-stock-label').textContent = stockLabel;
+
+  detailsContainer.appendChild(title);
+  detailsContainer.appendChild(desc);
+  detailsContainer.appendChild(meta);
+
+  card.appendChild(imgContainer);
+  card.appendChild(detailsContainer);
+
+  return card;
+}
+
 // Every product is rendered and other tabs' cards are hidden, so the whole catalog stays
 // in the page for search engines
 function renderCatalog(category) {
@@ -540,67 +622,14 @@ function renderCatalog(category) {
     catalogGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 50px 20px; color: #fff; font-size: 1.2rem; background: rgba(22, 20, 18, 0.9); border-radius: 20px;">No products found in this category.</div>`;
   }
 
-  products.forEach((prod, i) => {
-    const card = document.createElement('div');
-    card.className = 'catalog-card';
-    card.style.opacity = '1';
+  products.forEach((prod) => {
+    const card = createCatalogCard(prod, {
+      badgeText: prod.suggestion,
+      stockLabel: 'In Stock @ Arcade',
+      fallbackSrc: '/grabbo-logo-96.webp'
+    });
     if (prod.category === category) visibleCards.push(card);
     else card.style.display = 'none';
-
-    const imgContainer = document.createElement('div');
-    imgContainer.className = 'catalog-card-img';
-
-    const img = document.createElement('img');
-    img.src = prod.image;
-    img.alt = prod.name;
-    img.className = 'product-image';
-    img.loading = 'lazy';
-    applyImageProps(img, prod.image);
-    img.onerror = () => {
-      img.src = '/grabbo-logo-96.webp';
-      img.width = 96;
-      img.height = 96;
-      img.style.objectFit = 'contain';
-      img.style.padding = '25px';
-    };
-
-    imgContainer.appendChild(img);
-
-    if (prod.suggestion) {
-      const badge = document.createElement('div');
-      badge.className = 'suggestion-badge';
-      badge.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>`;
-      badge.append(` ${prod.suggestion}`);
-      imgContainer.appendChild(badge);
-    }
-
-    const detailsContainer = document.createElement('div');
-    detailsContainer.className = 'catalog-card-details';
-
-    const title = document.createElement('h3');
-    title.textContent = prod.name;
-
-    const desc = document.createElement('p');
-    desc.textContent = prod.desc;
-
-    const meta = document.createElement('div');
-    meta.className = 'catalog-card-meta';
-    meta.innerHTML = `
-      <span class="catalog-price"></span>
-      <span class="catalog-stock-tag">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        In Stock @ Arcade
-      </span>
-    `;
-    meta.querySelector('.catalog-price').textContent = prod.price || 'In Store';
-
-    detailsContainer.appendChild(title);
-    detailsContainer.appendChild(desc);
-    detailsContainer.appendChild(meta);
-
-    card.appendChild(imgContainer);
-    card.appendChild(detailsContainer);
-
     catalogGrid.appendChild(card);
   });
 
@@ -613,6 +642,95 @@ function renderCatalog(category) {
       easing: 'easeOutQuad',
       delay: anime.stagger(30)
     });
+  }
+}
+
+let activeCafeFomoCategory = cafeFomoMenu[0]?.category || 'momos';
+
+function renderCafeFomoCatalog(category = activeCafeFomoCategory) {
+  if (!cafeFomoCatalogTabs || !cafeFomoCatalogGrid) return;
+  activeCafeFomoCategory = category;
+
+  if (!cafeFomoCatalogTabs.dataset.initialized) {
+    cafeFomoCatalogTabs.dataset.initialized = 'true';
+    const tabs = cafeFomoMenu.map(section => ({
+      category: section.category,
+      label: section.tabLabel
+    }));
+
+    tabs.forEach(({ category: tabCat, label }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `tab-btn${tabCat === category ? ' active' : ''}`;
+      btn.dataset.cafeCategory = tabCat;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(tabCat === category));
+      btn.textContent = label;
+      btn.addEventListener('click', () => renderCafeFomoCatalog(tabCat));
+      cafeFomoCatalogTabs.appendChild(btn);
+    });
+  } else {
+    cafeFomoCatalogTabs.querySelectorAll('.tab-btn').forEach(btn => {
+      const isSelected = btn.dataset.cafeCategory === category;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-selected', String(isSelected));
+    });
+  }
+
+  if (!cafeFomoCatalogGrid.dataset.initialized) {
+    cafeFomoCatalogGrid.dataset.initialized = 'true';
+    cafeFomoMenu.forEach(section => {
+      section.items.forEach(item => {
+        const card = createCatalogCard(item, {
+          badgeText: item.tag,
+          stockLabel: 'Fresh @ Café FOMO',
+          fallbackSrc: '/images/cafe-fomo-logo.png',
+          category: section.category
+        });
+        cafeFomoCatalogGrid.appendChild(card);
+      });
+    });
+  }
+
+  const activeSection = cafeFomoMenu.find(section => section.category === category);
+  if (cafeFomoCatalogHeading) {
+    cafeFomoCatalogHeading.textContent = activeSection ? activeSection.title : 'Café FOMO Menu';
+  }
+
+  const visibleCards = [];
+  cafeFomoCatalogGrid.querySelectorAll('.catalog-card').forEach(card => {
+    const show = card.dataset.category === category;
+    card.style.display = show ? '' : 'none';
+    if (show) visibleCards.push(card);
+  });
+
+  if (typeof anime !== 'undefined' && visibleCards.length) {
+    anime({
+      targets: visibleCards,
+      opacity: [0, 1],
+      translateY: [15, 0],
+      duration: 400,
+      easing: 'easeOutQuad',
+      delay: anime.stagger(30)
+    });
+  }
+}
+
+function setActiveCatalogStore(store) {
+  const isCafeFomo = store === 'cafe-fomo';
+  brandToggleBtns.forEach(btn => {
+    const isSelected = btn.dataset.store === store;
+    btn.classList.toggle('active', isSelected);
+    btn.setAttribute('aria-selected', String(isSelected));
+  });
+
+  if (grabboCatalogPanel) grabboCatalogPanel.hidden = isCafeFomo;
+  if (cafeFomoCatalogPanel) cafeFomoCatalogPanel.hidden = !isCafeFomo;
+
+  if (isCafeFomo) {
+    renderCafeFomoCatalog(activeCafeFomoCategory);
+  } else if (catalogGrid && !catalogGrid.dataset.category) {
+    renderCatalog('precautions');
   }
 }
 
@@ -868,6 +986,13 @@ canvas.addEventListener('click', (e) => {
 
 
 
+
+brandToggleBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const store = btn.getAttribute('data-store');
+    if (store) setActiveCatalogStore(store);
+  });
+});
 
 tabBtns.forEach(btn => {
 
@@ -1310,6 +1435,7 @@ initEvents();
 
 // Opens the Products view on a given category tab
 function openCatalogCategory(category) {
+  setActiveCatalogStore('grabbo');
   tabBtns.forEach(b => b.classList.remove('active'));
   const targetTab = Array.from(tabBtns).find(b => b.getAttribute('data-category') === category);
   if (targetTab) targetTab.classList.add('active');
@@ -1582,7 +1708,7 @@ if (customCursor) {
   // Global delegation ensures all dynamically rendered cards (catalog, news, testimonials) trigger cursor morph
   document.addEventListener('mouseover', (e) => {
     if (isHoveringSign) return;
-    const interactive = e.target.closest('a, button:not(#storefront-sign-btn), .catalog-card, .event-card, .news-card, .testimonial-card, .tab-btn, .store-photo-card, .vision-visual-card, .mission-visual-card, input, select, textarea');
+    const interactive = e.target.closest('a, button:not(#storefront-sign-btn), .catalog-card, .cafe-menu-card, .event-card, .news-card, .testimonial-card, .tab-btn, .brand-toggle-btn, .store-photo-card, .vision-visual-card, .mission-visual-card, input, select, textarea');
     if (interactive) {
       customCursor.classList.add('hover');
     }
@@ -1590,7 +1716,7 @@ if (customCursor) {
 
   document.addEventListener('mouseout', (e) => {
     if (isHoveringSign) return;
-    const interactive = e.target.closest('a, button:not(#storefront-sign-btn), .catalog-card, .event-card, .news-card, .testimonial-card, .tab-btn, .store-photo-card, .vision-visual-card, .mission-visual-card, input, select, textarea');
+    const interactive = e.target.closest('a, button:not(#storefront-sign-btn), .catalog-card, .cafe-menu-card, .event-card, .news-card, .testimonial-card, .tab-btn, .brand-toggle-btn, .store-photo-card, .vision-visual-card, .mission-visual-card, input, select, textarea');
     if (interactive) {
       customCursor.classList.remove('hover');
     }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- Title, description, canonical and og:url/title/description are rewritten per page
          at build time (vite.config.js) and on view changes (src/seo.js) -->
     <title>GRABBO – Convenience Store &amp; Café @ Shiv Nadar University</title>
@@ -732,18 +732,48 @@
             <h2 class="section-title">Products <span class="gradient-text">&amp; Prices</span></h2>
             <a href="/" id="back-to-home" class="btn-primary small-btn">← Back to Home</a>
           </div>
-          
-          <div class="category-tabs">
-            <button class="tab-btn active" data-category="precautions">Precautions & Health</button>
-            <button class="tab-btn" data-category="beverages">Beverages & Shakes</button>
-            <button class="tab-btn" data-category="bakery">Bakery & Sweets</button>
-            <button class="tab-btn" data-category="coffee">Coffee & Pantry</button>
-            <button class="tab-btn" data-category="snacks">Snacks & Chips</button>
+
+          <div class="catalog-brand-toggle" role="tablist" aria-label="Store catalog switch">
+            <button type="button" class="brand-toggle-btn active" id="store-tab-grabbo" data-store="grabbo" role="tab" aria-selected="true" aria-controls="grabbo-catalog-panel">
+              Grabbo Products
+            </button>
+            <button type="button" class="brand-toggle-btn" id="store-tab-cafe-fomo" data-store="cafe-fomo" role="tab" aria-selected="false" aria-controls="cafe-fomo-catalog-panel">
+              Café FOMO Products
+            </button>
           </div>
 
-          <h2 class="visually-hidden" id="catalog-category-heading">Precautions &amp; Health</h2>
-          <div class="catalog-grid" id="catalog-grid">
-            <!-- Products will be injected here via JS -->
+          <div id="grabbo-catalog-panel" role="tabpanel" aria-labelledby="store-tab-grabbo">
+            <div class="category-tabs">
+              <button class="tab-btn active" data-category="precautions">Precautions & Health</button>
+              <button class="tab-btn" data-category="beverages">Beverages & Shakes</button>
+              <button class="tab-btn" data-category="bakery">Bakery & Sweets</button>
+              <button class="tab-btn" data-category="coffee">Coffee & Pantry</button>
+              <button class="tab-btn" data-category="snacks">Snacks & Chips</button>
+            </div>
+
+            <h2 class="visually-hidden" id="catalog-category-heading">Precautions &amp; Health</h2>
+            <div class="catalog-grid" id="catalog-grid">
+              <!-- Products will be injected here via JS -->
+            </div>
+          </div>
+
+          <div id="cafe-fomo-catalog-panel" class="cafe-fomo-catalog-panel" role="tabpanel" aria-labelledby="store-tab-cafe-fomo" hidden>
+            <div class="category-tabs cafe-fomo-catalog-tabs" id="cafe-fomo-catalog-tabs" role="tablist" aria-label="Café FOMO Menu Categories"></div>
+            <h2 class="visually-hidden" id="cafe-fomo-catalog-heading">Café FOMO Menu</h2>
+            <div class="catalog-grid" id="cafe-fomo-catalog-grid"></div>
+            <div class="cafe-menu-order-strip">
+              <div class="order-strip-text">
+                <span class="order-strip-icon" aria-hidden="true">📞</span>
+                <div>
+                  <strong>Order at Counter or Direct Call:</strong>
+                  <span>+91 9205599102 · Shopping Arcade, SNU</span>
+                </div>
+              </div>
+              <div class="cafe-fomo-catalog-actions">
+                <a href="tel:+919205599102" class="cafe-fomo-btn cafe-fomo-btn-primary">Call +91 9205599102</a>
+                <a href="/cafe-fomo" class="cafe-fomo-btn cafe-fomo-btn-secondary">Explore Café FOMO →</a>
+              </div>
+            </div>
           </div>
         </div>
       </div> <!-- End Catalog View -->

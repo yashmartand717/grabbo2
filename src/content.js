@@ -85,6 +85,393 @@ export const products = [
   { category: "snacks", name: "Fun Flips Baked Puffs", desc: "Classic nostalgic khatta-meetha crunchy baked corn puffs.", image: "/products/fun_flips_puffs.webp", price: "₹15" }
 ];
 
+export const cafeFomoMenu = [
+  {
+    category: "momos",
+    tabLabel: "🥟 Momos",
+    badge: "Steamed & Crispy",
+    title: "🥟 Momo Delights",
+    portionHint: "5 pcs / 10 pcs",
+    items: [
+      {
+        name: "Steamed Momo – Veg",
+        desc: "Plump steamed vegetable dumplings served hot with spicy red momo chutney (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/steamed-veg-momo.webp",
+        price: "₹60 / ₹120"
+      },
+      {
+        name: "Steamed Momo – Paneer",
+        desc: "Soft steamed dumplings packed with seasoned cottage cheese filling and red chutney (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/steamed-paneer-momo.webp",
+        price: "₹80 / ₹150"
+      },
+      {
+        name: "Steamed Momo – Cheese Corn",
+        desc: "Delicate steamed momos stuffed with molten cheese and sweet golden corn (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/steamed-cheese-corn-momo.webp",
+        price: "₹100 / ₹180"
+      },
+      {
+        name: "Crackling Momo – Cheese Corn",
+        desc: "Extra-crispy golden fried momos oozing with melted cheese and sweet corn (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/crackling-cheese-corn-momo.webp",
+        price: "₹80 / ₹150"
+      },
+      {
+        name: "Crackling Momo – Paneer",
+        desc: "Crunchy golden-fried paneer dumplings served piping hot with fiery momo dip (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/crackling-paneer-momo.webp",
+        price: "₹120 / ₹200"
+      },
+      {
+        name: "Crackling Momo – Veg",
+        desc: "Crispy fried vegetable momos with a satisfying crunch and spicy chutney (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/crackling-veg-momo.webp",
+        price: "₹100 / ₹180"
+      },
+      {
+        name: "Creamy Sauce Veg Momo",
+        tag: "Special",
+        desc: "Steamed veg momos tossed in rich velvety café cream sauce with herbs & chili flakes (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/creamy-sauce-veg-momo.webp",
+        price: "₹100 / ₹160",
+        highlight: true
+      },
+      {
+        name: "Creamy Sauce Momo – Paneer",
+        desc: "Succulent paneer momos coated in spiced creamy café gravy and fresh herbs (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/creamy-sauce-paneer-momo.webp",
+        price: "₹120 / ₹200",
+        highlight: true
+      },
+      {
+        name: "Creamy Sauce Momo – Cheese Corn",
+        desc: "Cheese-corn dumplings drenched in luscious creamy sauce with sweet corn kernels (5 pcs / 10 pcs).",
+        image: "/images/cafe-fomo/products/creamy-sauce-cheese-corn-momo.webp",
+        price: "₹150 / ₹220",
+        highlight: true
+      }
+    ]
+  },
+  {
+    category: "sandwiches",
+    tabLabel: "🥪 Sandwiches",
+    badge: "Grilled & Toasted",
+    title: "🥪 Sandwiches",
+    items: [
+      {
+        name: "Veg Grilled Sandwich",
+        desc: "Crispy golden toasted sandwich layered with fresh garden veggies and mint chutney.",
+        image: "/images/cafe-fomo/products/veg-grilled-sandwich.webp",
+        price: "₹100"
+      },
+      {
+        name: "Cheese Corn Sandwich",
+        desc: "Toasted grilled sandwich loaded with melted mozzarella cheese and sweet corn.",
+        image: "/images/cafe-fomo/products/cheese-corn-sandwich.webp",
+        price: "₹120"
+      },
+      {
+        name: "Paneer Tikka Sandwich",
+        tag: "Must Try",
+        desc: "Char-grilled spiced paneer tikka stuffed inside crisp butter-toasted bread with smoky mayo.",
+        image: "/images/cafe-fomo/products/paneer-tikka-sandwich.webp",
+        price: "₹150",
+        highlight: true
+      }
+    ]
+  },
+  {
+    category: "burgers",
+    tabLabel: "🍔 Burgers",
+    badge: "Big Buns",
+    title: "🍔 Burgers",
+    items: [
+      {
+        name: "Aloo Tikki Burger",
+        desc: "Crispy spiced Indian potato patty with fresh lettuce, tomato, onions, and tangy burger sauce.",
+        image: "/images/cafe-fomo/products/aloo-tikki-burger.webp",
+        price: "₹60"
+      },
+      {
+        name: "Iceland Burger",
+        desc: "Crispy veggie patty topped with cool creamy herb-mayo, cucumber, and fresh lettuce.",
+        image: "/images/cafe-fomo/products/iceland-burger.webp",
+        price: "₹70"
+      },
+      {
+        name: "Veg Spicy Burger",
+        desc: "Fiery spiced crispy veg patty stacked with jalapenos, red chili sauce, and crunchy slaw.",
+        image: "/images/cafe-fomo/products/veg-spicy-burger.webp",
+        price: "₹70"
+      },
+      {
+        name: "Double Tikki Burger",
+        desc: "Tall double-layered crispy aloo tikki burger stacked with cheese, crisp greens, and sauces.",
+        image: "/images/cafe-fomo/products/double-tikki-burger.webp",
+        price: "₹90"
+      },
+      {
+        name: "Crispy Paneer Burger",
+        tag: "Popular",
+        desc: "Thick golden crunch-fried paneer fillet burger with iceberg lettuce and zesty chipotle mayo.",
+        image: "/images/cafe-fomo/products/crispy-paneer-burger.webp",
+        price: "₹90",
+        highlight: true
+      },
+      {
+        name: "Cheese Burger",
+        desc: "Juicy café veggie burger loaded with double melted cheddar cheese on a toasted sesame bun.",
+        image: "/images/cafe-fomo/products/cheese-burger.webp",
+        price: "₹100"
+      }
+    ]
+  },
+  {
+    category: "soups",
+    tabLabel: "🥣 Soups",
+    badge: "Warm & Hearty",
+    title: "🥣 Soups",
+    items: [
+      {
+        name: "Manchow Soup",
+        desc: "Steaming soy-garlic Indo-Chinese vegetable soup topped with crunchy golden fried noodles.",
+        image: "/images/cafe-fomo/products/manchow-soup.webp",
+        price: "₹50"
+      },
+      {
+        name: "Tomato Soup",
+        desc: "Rich velvety roasted tomato soup finished with fresh cream swirl and crispy croutons.",
+        image: "/images/cafe-fomo/products/tomato-soup.webp",
+        price: "₹50"
+      },
+      {
+        name: "Mix Veg Soup",
+        desc: "Wholesome clear aromatic vegetable broth brimming with diced carrots, beans, corn, and pepper.",
+        image: "/images/cafe-fomo/products/mix-veg-soup.webp",
+        price: "₹70"
+      },
+      {
+        name: "Sweet Corn Soup",
+        desc: "Warm comforting golden sweet corn vegetable soup garnished with spring onions.",
+        image: "/images/cafe-fomo/products/sweet-corn-soup.webp",
+        price: "₹70"
+      }
+    ]
+  },
+  {
+    category: "beverages",
+    tabLabel: "☕ Chai & Coffee",
+    badge: "Dostea & Brews",
+    title: "☕ Hot Beverages",
+    items: [
+      {
+        name: "Chai",
+        desc: "Freshly brewed steaming Indian masala chai with rich milky aroma.",
+        image: "/images/cafe-fomo/products/chai.webp",
+        price: "₹25"
+      },
+      {
+        name: "Kulhad Chai",
+        tag: "Campus Fav",
+        desc: "Authentic spiced cardamom & ginger chai poured steaming hot into an earthen clay kulhad.",
+        image: "/images/cafe-fomo/products/kulhad-chai.webp",
+        price: "₹30",
+        highlight: true
+      },
+      {
+        name: "Green Tea",
+        desc: "Light, soothing hot brewed green tea for a refreshing campus study break.",
+        image: "/images/cafe-fomo/products/green-tea.webp",
+        price: "₹25"
+      },
+      {
+        name: "Lemon Tea",
+        desc: "Warm tangy citrus-infused hot tea balanced with zesty fresh lemon.",
+        image: "/images/cafe-fomo/products/lemon-tea.webp",
+        price: "₹25"
+      },
+      {
+        name: "Kadha (Winter Special)",
+        desc: "Traditional soothing herbal kadha brewed with ginger, tulsi, cinnamon, and cloves.",
+        image: "/images/cafe-fomo/products/kadha.webp",
+        price: "₹25"
+      },
+      {
+        name: "Hot Coffee",
+        desc: "Freshly brewed frothy café-style hot coffee with velvety milk microfoam.",
+        image: "/images/cafe-fomo/products/hot-coffee.webp",
+        price: "₹40"
+      }
+    ]
+  },
+  {
+    category: "maggi-fries",
+    tabLabel: "🍟 Maggi & Fries",
+    badge: "Chai Paas Hai",
+    title: "🍟 Snacks with Tea & Maggi",
+    items: [
+      {
+        name: "Bun Maska",
+        desc: "Soft golden toasted Irani-style sweet bun slathered generously with melting butter.",
+        image: "/images/cafe-fomo/products/bun-maska.webp",
+        price: "₹40"
+      },
+      {
+        name: "Plain Maggi",
+        desc: "Steaming hot classic masala Maggi noodles cooked to perfection for any hour.",
+        image: "/images/cafe-fomo/products/plain-maggi.webp",
+        price: "₹40"
+      },
+      {
+        name: "Veg Maggi",
+        desc: "Hot masala Maggi noodles tossed with colorful peas, carrots, capsicum, and sweet corn.",
+        image: "/images/cafe-fomo/products/veg-maggi.webp",
+        price: "₹60"
+      },
+      {
+        name: "Veg Spicy Maggi",
+        desc: "Fiery tadka vegetable Maggi loaded with chili flakes, green chilies, and fresh coriander.",
+        image: "/images/cafe-fomo/products/veg-spicy-maggi.webp",
+        price: "₹70"
+      },
+      {
+        name: "Cheese Maggi",
+        tag: "Popular",
+        desc: "Piping hot masala Maggi topped with a generous blanket of gooey melted cheese.",
+        image: "/images/cafe-fomo/products/cheese-maggi.webp",
+        price: "₹80",
+        highlight: true
+      },
+      {
+        name: "Garlic Bread",
+        desc: "Golden toasted herb-garlic baguette slices topped with bubbling mozzarella and parsley.",
+        image: "/images/cafe-fomo/products/garlic-bread.webp",
+        price: "₹100"
+      },
+      {
+        name: "French Fries",
+        desc: "Crisp golden salted classic French fries served hot with tangy tomato ketchup.",
+        image: "/images/cafe-fomo/products/french-fries.webp",
+        price: "₹90"
+      },
+      {
+        name: "Peri Peri Fries",
+        desc: "Crispy golden fries dusted generously with spicy red-orange peri peri seasoning.",
+        image: "/images/cafe-fomo/products/peri-peri-fries.webp",
+        price: "₹100"
+      },
+      {
+        name: "Cheese Loaded Fries",
+        tag: "Must Try",
+        desc: "Crispy fries smothered in rich molten cheddar cheese sauce, jalapenos, and herbs.",
+        image: "/images/cafe-fomo/products/cheese-loaded-fries.webp",
+        price: "₹120",
+        highlight: true
+      }
+    ]
+  },
+  {
+    category: "mocktails",
+    tabLabel: "🍹 Mocktails",
+    badge: "Chilled & Fizzy",
+    title: "🍹 Mocktails",
+    items: [
+      {
+        name: "Virgin Mojito",
+        desc: "Sparkling chilled mojito muddled with fresh mint leaves, tangy lime, and crushed ice.",
+        image: "/images/cafe-fomo/products/virgin-mojito.webp",
+        price: "₹90"
+      },
+      {
+        name: "Green Apple Mojito",
+        desc: "Crisp emerald green apple cooler muddled with mint and fizzy soda over ice.",
+        image: "/images/cafe-fomo/products/green-apple-mojito.webp",
+        price: "₹90"
+      },
+      {
+        name: "Blue Lagoon",
+        tag: "Signature",
+        desc: "Electric turquoise citrus-curacao mocktail served chilled with lemon wheel and mint.",
+        image: "/images/cafe-fomo/products/blue-lagoon.webp",
+        price: "₹90",
+        highlight: true
+      },
+      {
+        name: "Pink Lady",
+        desc: "Refreshing rosy-pink sparkling berry citrus mocktail served ice cold.",
+        image: "/images/cafe-fomo/products/pink-lady.webp",
+        price: "₹90"
+      },
+      {
+        name: "Pinacolada",
+        desc: "Creamy tropical coconut and pineapple cooler garnished with a fresh pineapple wedge.",
+        image: "/images/cafe-fomo/products/pinacolada.webp",
+        price: "₹100"
+      },
+      {
+        name: "Kaala Khatta",
+        desc: "Tangy nostalgic jamun-spice cooler over crushed ice with a zesty masala kick.",
+        image: "/images/cafe-fomo/products/kaala-khatta.webp",
+        price: "₹90"
+      }
+    ]
+  },
+  {
+    category: "shakes",
+    tabLabel: "🥤 Shakes",
+    badge: "Thick & Creamy",
+    title: "🥤 Shakes & Coolers",
+    items: [
+      {
+        name: "Vanilla Shake",
+        desc: "Thick creamy classic vanilla milkshake topped with whipped cream.",
+        image: "/images/cafe-fomo/products/vanilla-shake.webp",
+        price: "₹100"
+      },
+      {
+        name: "Chocolate Shake",
+        desc: "Rich decadent dark chocolate shake blended thick with cocoa swirls and whipped cream.",
+        image: "/images/cafe-fomo/products/chocolate-shake.webp",
+        price: "₹100"
+      },
+      {
+        name: "Strawberry Shake",
+        desc: "Velvety pastel pink strawberry milkshake topped with smooth whipped cream.",
+        image: "/images/cafe-fomo/products/strawberry-shake.webp",
+        price: "₹100"
+      },
+      {
+        name: "Black Currant Shake",
+        desc: "Sweet and tangy royal purple black currant shake blended creamy and chilled.",
+        image: "/images/cafe-fomo/products/black-currant-shake.webp",
+        price: "₹100"
+      },
+      {
+        name: "Cold Coffee",
+        tag: "Bestseller",
+        desc: "Café FOMO's signature chilled blended espresso cold coffee topped with cocoa foam.",
+        image: "/images/cafe-fomo/products/cold-coffee.webp",
+        price: "₹100",
+        highlight: true
+      },
+      {
+        name: "Oreo Shake",
+        desc: "Thick cookies-and-cream Oreo milkshake topped with whipped cream and cookie crunch.",
+        image: "/images/cafe-fomo/products/oreo-shake.webp",
+        price: "₹120",
+        highlight: true
+      },
+      {
+        name: "Iced Tea",
+        desc: "Crisp chilled peach-lemon brewed iced tea served tall over ice cubes and mint.",
+        image: "/images/cafe-fomo/products/iced-tea.webp",
+        price: "₹100"
+      }
+    ]
+  }
+];
+
 // Upcoming events are shown on both the About page and the Events page, in this order.
 // "endDate" (YYYY-MM-DD) is the event's last day: from the next day it moves to "Past Events"
 // on the Events page automatically. Delete an event to remove it from the site entirely.
