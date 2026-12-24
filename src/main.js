@@ -1433,17 +1433,19 @@ function initEvents() {
 
 initEvents();
 
-// Opens the Products view on a given category tab
-function openCatalogCategory(category) {
-  setActiveCatalogStore('grabbo');
-  tabBtns.forEach(b => b.classList.remove('active'));
-  const targetTab = Array.from(tabBtns).find(b => b.getAttribute('data-category') === category);
-  if (targetTab) targetTab.classList.add('active');
-  renderCatalog(category);
+// Opens the menu with the Café FOMO store and the given section selected
+function openCafeFomoCategory(category) {
+  setActiveCatalogStore('cafe-fomo');
+  renderCafeFomoCatalog(category);
   showCatalog();
 }
 
-// --- Weather at SNU: food picks for the current campus weather (picks in content.js) ---
+// Café FOMO items by name, each tagged with its menu section, for the weather picks
+const cafeFomoItemsByName = new Map(
+  cafeFomoMenu.flatMap(section => section.items.map(item => [item.name, { ...item, category: section.category }]))
+);
+
+// --- Weather at SNU: Café FOMO picks for the current campus weather (picks in content.js) ---
 const WEATHER_URL = '/api/weather';
 const WEATHER_REFRESH_MS = 30 * 60 * 1000;
 const RAIN_SYMBOL = /rain|sleet|snow|thunder|shower/;
@@ -1489,18 +1491,16 @@ function createWeatherProductCard(prod) {
     <span class="weather-product-price"></span>
   `;
   const img = card.querySelector('img');
-  const thumbSrc = prod.image.replace('/products/', '/products/thumbs/'); // 240px copies made for these small cards
-  img.src = thumbSrc;
+  img.src = prod.image;
   img.alt = prod.name;
-  applyImageProps(img, thumbSrc);
+  applyImageProps(img, prod.image);
   img.onerror = () => {
-    img.src = '/grabbo-logo-96.webp';
-    img.width = 96;
-    img.height = 96;
+    img.onerror = null;
+    img.src = '/images/cafe-fomo-logo.png';
   };
   card.querySelector('.weather-product-name').textContent = prod.name;
   card.querySelector('.weather-product-price').textContent = prod.price || 'In Store';
-  card.addEventListener('click', () => openCatalogCategory(prod.category));
+  card.addEventListener('click', () => openCafeFomoCategory(prod.category));
   return card;
 }
 
@@ -1530,7 +1530,7 @@ function renderWeatherPicks(mood, reading) {
 
   productsEl.innerHTML = '';
   suggestion.products
-    .map(name => products.find(prod => prod.name === name))
+    .map(name => cafeFomoItemsByName.get(name))
     .filter(Boolean)
     .forEach(prod => productsEl.appendChild(createWeatherProductCard(prod)));
 }
